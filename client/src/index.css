@@ -1307,6 +1307,8 @@ body {
 .signal-banner.sell .signal-value { color: var(--red); }
 .signal-banner.neutral .signal-value { color: var(--yellow); }
 
+.signal-gap { flex: 1; }
+.signal-price { text-align: center; }
 .signal-reliability { margin-left: auto; text-align: right; }
 
 .reliability-value {
@@ -3281,6 +3283,12 @@ body {
     .auth-card { width: 100%; padding: 24px; }
     .score-section { flex-direction: column; align-items: stretch; gap: 6px; }
     .score-label-left, .score-label-right { text-align: center; }
+    /* En columna, flex: 1 dejaba la barra con altura cero */
+    .score-track { flex: none; }
+    /* El precio y la concordancia bajan a otro renglón para no salirse */
+    .signal-banner { flex-wrap: wrap; gap: 6px 16px; }
+    .signal-gap { flex-basis: 100%; }
+    .signal-price { text-align: left; }
     .analysis-coin-grid { grid-template-columns: repeat(2, 1fr); }
     .indicators-grid { grid-template-columns: repeat(2, 1fr); }
     .chat-input-row { padding: 10px 12px 14px; }

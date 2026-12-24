@@ -169,14 +169,14 @@ export default function Analysis({ source = cryptoAPI, initialCoin = null }) {
                                 <span className="signal-label">{t('analysis.signal')}</span>
                                 <span className="signal-value">{tr('signal', result.signal)}</span>
                             </div>
-                            <div style={{ flex: 1 }} />
-                            <div style={{ textAlign: 'center' }}>
+                            <div className="signal-gap" />
+                            <div className="signal-price">
                                 <span className="signal-label">{t('analysis.currentPrice')}</span>
                                 <span className="signal-value" style={{ fontSize: 15 }}>
                                     {formatPrice(result.currentPrice, 'usd')}
                                 </span>
                             </div>
-                            <div style={{ textAlign: 'right' }}>
+                            <div className="signal-reliability">
                                 <span className="reliability-label" title={t('analysis.agreementHint')}>
                                     {t('analysis.agreement')}
                                 </span>
