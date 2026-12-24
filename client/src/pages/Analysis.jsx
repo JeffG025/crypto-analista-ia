@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cryptoAPI } from '../utils/api';
@@ -18,9 +18,10 @@ const COINS = [
     { id: 'polkadot',     symbol: 'DOT',  name: 'Polkadot' },
 ];
 
-export default function Analysis() {
+// source permite reutilizar la pantalla en /demo con datos guardados
+export default function Analysis({ source = cryptoAPI, initialCoin = null }) {
     const { t, lang, formatPrice, tr } = useSettings();
-    const [selected, setSelected] = useState(null);
+    const [selected, setSelected] = useState(() => COINS.find(c => c.id === initialCoin) ?? null);
     const [result, setResult] = useState(null);
     const [chartData, setChartData] = useState(null);
     const [loading, setLoading] = useState(false);
@@ -81,8 +82,8 @@ export default function Analysis() {
         setChartData(null);
         try {
             const [aRes, cRes] = await Promise.all([
-                cryptoAPI.analysis(selected.id, lang),
-                cryptoAPI.chat({ isUpdate: true, coins: [selected.id], days: 30, currency: 'usd' })
+                source.analysis(selected.id, lang),
+                source.chat({ isUpdate: true, coins: [selected.id], days: 30, currency: 'usd' })
             ]);
             setResult(aRes.data);
             setChartData(cRes.data.chartData);
@@ -92,6 +93,11 @@ export default function Analysis() {
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        if (initialCoin) analyze();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     const signalClass = () => {
         if (!result) return 'neutral';

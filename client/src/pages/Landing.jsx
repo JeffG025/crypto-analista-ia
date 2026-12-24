@@ -86,6 +86,8 @@ export default function Landing() {
                 </motion.div>
                 <motion.p className="landing-trust" variants={fadeUp}>
                     {t('landing.trust')}
+                    {' · '}
+                    <Link to="/demo" className="landing-demo-link">{t('landing.demo')}</Link>
                 </motion.p>
                 <motion.div className="landing-stats" variants={fadeUp}>
                     <div className="landing-stat">

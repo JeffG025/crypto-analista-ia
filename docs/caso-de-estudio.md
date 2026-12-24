@@ -3,7 +3,7 @@
 **CryptoMind** · análisis de mercado asistido por IA, app web + bot de Telegram
 **Rol:** desarrollador único — producto, backend, frontend y análisis de datos
 **Stack:** Node.js · React · PostgreSQL (Supabase) · Groq / Llama 3.3 · Stripe · Telegram
-**En vivo:** [crypto-analista-ia.vercel.app](https://crypto-analista-ia.vercel.app) · [informe público de transparencia](https://crypto-analista-ia.vercel.app/transparencia) · [código fuente](https://github.com/JeffG025/crypto-analista-ia)
+**Demo:** [análisis de ejemplo, sin cuenta](https://crypto-analista-ia.vercel.app/demo?lang=es) · [informe público de transparencia](https://crypto-analista-ia.vercel.app/transparencia) · [código fuente](https://github.com/JeffG025/crypto-analista-ia)
 
 *English version: [case-study.md](case-study.md)*
 

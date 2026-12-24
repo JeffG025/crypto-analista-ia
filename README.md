@@ -2,7 +2,7 @@
 
 **AI-assisted crypto market analysis — web app + Telegram bot — that measured its own signal, found it had no edge, and rebuilt itself around a forecast it can actually back up.**
 
-[![Live demo](https://img.shields.io/badge/live%20demo-crypto--analista--ia.vercel.app-10b981)](https://crypto-analista-ia.vercel.app)
+[![Demo](https://img.shields.io/badge/demo-no%20account%20needed-10b981)](https://crypto-analista-ia.vercel.app/demo?lang=en)
 [![Telegram bot](https://img.shields.io/badge/telegram-@cryptomind__analista__bot-229ED9)](https://t.me/cryptomind_analista_bot)
 [![Transparency report](https://img.shields.io/badge/transparency-public%20report-3b82f6)](https://crypto-analista-ia.vercel.app/transparencia)
 
@@ -108,6 +108,15 @@ The indicator engine takes a plain price series, so it was never crypto-specific
 | Database | Supabase (PostgreSQL), with an in-memory fallback |
 | Payments | Stripe subscriptions + webhooks |
 | Hosting | Vercel (web) + Render (API and bot) |
+
+## The demo
+
+[/demo](https://crypto-analista-ia.vercel.app/demo?lang=en) is the real analysis screen fed with a saved sample, so it opens without an account and without the server. The sample is public CoinGecko data run through the same `analyzeTechnicals` the API uses, and the page shows the date it was taken. It has no live prices and no AI text. To record a new one (about two minutes, no API key):
+
+```bash
+cd server
+node scripts/grabar-demo.js
+```
 
 ## Reproduce the numbers
 

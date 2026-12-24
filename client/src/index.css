@@ -3847,3 +3847,25 @@ body { font-family: var(--font-body); }
 .dir-badge.no_edge { background: var(--surf-4);   color: var(--t2); }
 .dir-badge.worse   { background: var(--yellow-d); color: var(--yellow); }
 .dir-note { font-size: 12px; color: var(--t2); line-height: 1.55; margin-top: 10px; }
+
+/* ===== DEMO SIN CUENTA ===== */
+.demo-main { max-width: 1040px; margin: 0 auto; }
+.demo-main .page { padding-top: 20px; }
+.demo-note {
+    margin: 0 32px;
+    padding: 14px 16px;
+    background: var(--surf-2);
+    border: 1px solid var(--border-hi);
+    border-radius: var(--r);
+    color: var(--t2);
+    font-size: 14px;
+    line-height: 1.6;
+}
+.demo-note strong { color: var(--t1); }
+.demo-note a,
+.landing-demo-link { color: var(--t1); text-underline-offset: 3px; }
+.demo-note a { display: inline-block; margin: 8px 20px 0 0; }
+@media (max-width: 640px) {
+    .demo-note { margin: 0 16px; }
+    .demo-main .page { padding: 20px 16px; }
+}

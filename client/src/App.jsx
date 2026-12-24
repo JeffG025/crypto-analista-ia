@@ -24,6 +24,7 @@ const Profile       = lazy(() => import('./pages/Profile'));
 const Terms         = lazy(() => import('./pages/Legal').then(m => ({ default: m.Terms })));
 const Privacy       = lazy(() => import('./pages/Legal').then(m => ({ default: m.Privacy })));
 const Transparencia = lazy(() => import('./pages/Transparencia'));
+const Demo          = lazy(() => import('./pages/Demo'));
 
 const PageLoader = () => (
     <div className="app-loading">
@@ -42,6 +43,7 @@ function AppRoutes() {
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/transparencia" element={<Transparencia />} />
+                <Route path="/demo" element={<Demo />} />
 
                 {/* Protegidas */}
                 <Route element={<ProtectedRoute />}>
