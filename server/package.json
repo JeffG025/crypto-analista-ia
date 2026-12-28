@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "nodemon index.js",
+    "dev": "node --watch index.js",
     "kill": "powershell -Command \"Get-NetTCPConnection -LocalPort 3001 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }; Write-Host 'Puerto 3001 liberado'\""
   },
   "dependencies": {
@@ -18,15 +18,12 @@
     "express-rate-limit": "^8.6.1",
     "groq-sdk": "^0.9.1",
     "jsonwebtoken": "^9.0.3",
-    "node-cron": "^3.0.3",
-    "nodemailer": "^8.0.10",
+    "node-cron": "^4.7.0",
+    "nodemailer": "^11.4.1",
     "stripe": "^22.2.0",
     "technicalindicators": "^3.1.0",
     "telegraf": "^4.16.3",
     "twitter-api-v2": "^1.29.0"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.9"
   },
   "keywords": [],
   "author": "",
